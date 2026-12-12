@@ -164,7 +164,7 @@ class User implements FileConvertible
             MARKDOWN;
     }
 
-    private static function escapeHTML(string $value): string
+    protected static function escapeHTML(string $value): string
     {
         return htmlspecialchars(
             $value,

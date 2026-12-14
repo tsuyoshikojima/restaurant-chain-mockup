@@ -48,7 +48,7 @@ class Company implements FileConvertible
     {
         $result = '';
 
-        foreach ($this->toArray() as $key => $value) {
+        foreach (self::toArray() as $key => $value) {
             $value = self::formatValue($value);
             $result .= "$key: $value\n";
         }
@@ -94,7 +94,7 @@ class Company implements FileConvertible
     {
         $result = "## Company: {$this->name}\n\n";
 
-        foreach ($this->toArray() as $key => $value) {
+        foreach (self::toArray() as $key => $value) {
             $value = self::formatValue($value);
             $result .= "- $key: $value\n";
         }
@@ -112,7 +112,7 @@ class Company implements FileConvertible
         return (string) $value;
     }
 
-    private static function escapeHTML(string $value): string
+    protected static function escapeHTML(string $value): string
     {
         return htmlspecialchars(
             $value,

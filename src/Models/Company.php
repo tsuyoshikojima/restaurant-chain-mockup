@@ -112,7 +112,7 @@ class Company implements FileConvertible
         return (string) $value;
     }
 
-    private static function escapeHTML(string $value): string
+    protected static function escapeHTML(string $value): string
     {
         return htmlspecialchars(
             $value,

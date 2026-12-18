@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Faker\Factory;
-use InvalidArgumentException;
 use Override;
 
 class RestaurantChain extends Company

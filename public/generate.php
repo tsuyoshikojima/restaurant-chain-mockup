@@ -10,7 +10,7 @@
         <form action="download.php" method="post">
             <div>
                 <label for="chainEmployeeCount">従業員の数を選んでください</label><br>
-                <input type="number" id="chainEmployeeCount" name="chainEmployeeCount" min="1" required>
+                <input type="number" id="chainEmployeeCount" name="chainEmployeeCount" min="1" max="100" required>
             </div>
 
             <div>
@@ -25,7 +25,7 @@
 
             <div>
                 <label for="locationCount">店舗の数を入力してください</label><br>
-                <input type="number" id="locationCount" name="locationCount" min="1" required>
+                <input type="number" id="locationCount" name="locationCount" min="1" max="20" required>
             </div>
 
             <div>
@@ -47,7 +47,7 @@
                     <option value="markdown">Markdown</option>
                 </select>
             </div>
-            
+
             <button type="submit">Download</button>
         </form>
     </body>

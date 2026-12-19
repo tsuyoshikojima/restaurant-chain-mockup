@@ -134,15 +134,25 @@ class RestaurantLocation implements FileConvertible
             MARKDOWN;
     }
 
-    public static function randomGenerator(): RestaurantLocation
+    public static function randomGenerator(
+        ?int $employeeCount = null,
+        float $minSalary = 200000,
+        float $maxSalary = 600000,
+        ?int $minZipCode = null,
+        ?int $maxZipCode = null
+    ): RestaurantLocation
     {
         $faker = Factory::create();
 
         $employeesArray = [];
-        $employeeCount = $faker->numberBetween(3, 10);
+        $employeeCount ??= $faker->numberBetween(3, 10);
 
         for ($i = 0; $i < $employeeCount; $i++) {
-            $employeesArray[] = Employee::randomGenerator();
+            $employeesArray[] = Employee::randomGenerator($minSalary, $maxSalary);
+        }
+
+        if ($minZipCode !== null && $maxZipCode !== null) {
+            $postCode = sprintf("%05d", $faker->numberBetween($minZipCode, $maxZipCode));
         }
 
         return new RestaurantLocation(
@@ -150,7 +160,7 @@ class RestaurantLocation implements FileConvertible
             $faker->streetAddress(),
             $faker->city(),
             $faker->state(),
-            $faker->postcode(),
+            $postCode ?? $faker->postcode(),
             $employeesArray,
             $faker->boolean()
         );

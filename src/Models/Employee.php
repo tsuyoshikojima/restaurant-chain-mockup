@@ -110,7 +110,10 @@ class Employee extends User
     }
 
     #[Override]
-    public static function randomGenerator(): Employee
+    public static function randomGenerator(
+        float $minSalary = 200000,
+        float $maxSalary = 600000
+    ): Employee
     {
         $faker = Factory::create();
 
@@ -144,7 +147,7 @@ class Employee extends User
                 'Cashier',
                 'Server'
             ]),
-            $faker->randomFloat(2, 200000, 600000),
+            $faker->randomFloat(2, $minSalary, $maxSalary),
             $startDate,
             $faker->randomElements(
                 [

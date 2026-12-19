@@ -183,16 +183,42 @@ class RestaurantChain extends Company
     }
 
     #[Override]
-    public static function randomGenerator(): RestaurantChain
+    public static function randomGenerator(
+        ?int $chainEmployeeCount = null,
+        float $minSalary = 200000,
+        float $maxSalary = 600000,
+        ?int $minZipCode = null,
+        ?int $maxZipCode = null,
+        ?int $locationCount = null
+    ): RestaurantChain
     {
         $faker = Factory::create();
 
         $restaurantLocations = [];
-        $locationCount = $faker->numberBetween(3, 10);
+        $locationCount ??= $faker->numberBetween(3, 10);
         $totalEmployees = 0;
 
+        $baseEmployeeCount = null;
+        $remainder = 0;
+        if ($chainEmployeeCount !== null) {
+            $baseEmployeeCount = intdiv($chainEmployeeCount, $locationCount);
+            $remainder = $chainEmployeeCount % $locationCount;
+        }
+        
         for ($i = 0; $i < $locationCount; $i++) {
-            $location = RestaurantLocation::randomGenerator();
+            $employeeCount = $baseEmployeeCount;
+
+            if ($remainder > $i) {
+                $employeeCount++;
+            }
+
+            $location = RestaurantLocation::randomGenerator(
+                $employeeCount,
+                $minSalary,
+                $maxSalary,
+                $minZipCode,
+                $maxZipCode
+            );
 
             $restaurantLocations[] = $location;
 
